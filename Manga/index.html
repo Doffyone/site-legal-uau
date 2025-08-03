@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document2</title>
+    <style>
+        body {
+            background-color: rgb(24, 24, 24);
+        }
+        #imgs {
+            max-width: 380px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <img id="imgs" src="image_error.png" alt="">
+    <audio id="musica" src="Undertale sound effect - Heavy damage(MP3_160K).mp3"></audio>
+    </audio>
+    <script>
+        const audio = document.getElementById('musica');
+    if (window) {
+        audio.play();
+       window.resizeTo(500, 500);
+            window.moveTo(470, 1200);
+            const x = Math.floor((window.screen.width - 500) / 2);
+            const y = Math.floor((window.screen.height - 500) / 2);
+            window.moveTo(x, y);
+            setTimeout(() => {
+                    let shakeCount = 0;
+                    const shakeInterval = setInterval(() => {
+                        const offsetX = x + (Math.random() * 100 - 10); 
+                        const offsety = y + (Math.random() * 20 + 10);
+                        window.moveTo(offsetX, y);
+                        shakeCount++;
+                        if (shakeCount >= 27) { 
+                            clearInterval(shakeInterval);
+                            window.close()
+                        }
+                    }, 150); 
+                }, 500);
+        } 
+    </script>
+</body>
+</html>
